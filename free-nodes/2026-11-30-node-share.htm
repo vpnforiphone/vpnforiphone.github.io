@@ -319,14 +319,24 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
     </div>
 <h4>FAQ</h4>
 <div class="panel panel-default">
+    <div class="panel-heading"><h5>Hysteria2 多路复用如何降低延迟？</h5></div>
+    <div class="panel-body">
+        多路复用允许多个短连接共享同一通道，减少握手和加密开销，降低延迟。适用于高频短连接场景，如游戏和即时通讯，提升吞吐量和网络稳定性，保证流量快速传输。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Surfboard 如何结合策略组实现智能分流？</h5></div>
+    <div class="panel-body">
+        Surfboard 可根据策略组和规则文件自动选择最优节点处理流量。不同应用或网站可分配不同节点，保证低延迟和高速访问，同时减少手动切换节点的操作。<hr />    </div>
+</div>
+<div class="panel panel-default">
     <div class="panel-heading"><h5>VLESS + Reality 与 Trojan 在性能上差异大吗？</h5></div>
     <div class="panel-body">
         两者性能相近。VLESS + Reality 伪装更自然，适合强封锁地区；Trojan 则依托标准 TLS 实现高速连接。选择取决于服务器支持与环境稳定性。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Netch 使用 TAP 驱动时 Windows 弹出网络变更提示，该如何处理？</h5></div>
+    <div class="panel-heading"><h5>Sing-box 的多出口策略有什么作用？</h5></div>
     <div class="panel-body">
-        这是正常现象，TAP 虚拟网卡会改变系统网络状态。建议在首次启用时允许驱动安装并授予网络权限，若频繁弹窗可在网络设置中调整网络识别类型或将 TAP 设为非计量连接。<hr />    </div>
+        多出口策略允许不同流量通过不同节点访问。例如视频流量通过高速节点，普通网页使用备用节点，实现资源优化与智能分流，提高网络使用体验。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>如何将 Windows 上的 V2Ray 与 WSL 环境联合调试？</h5></div>
@@ -344,14 +354,9 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
         通过选择真实可访问域名并使用有效证书，Trojan 流量可以完全模拟 HTTPS 请求。隐藏真实流量特征，降低被封锁和 DPI 检测风险，保证节点长期可用。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Sing-box 的多出口策略有什么作用？</h5></div>
+    <div class="panel-heading"><h5>VLESS + XTLS 模式相比普通 VLESS 有哪些优势？</h5></div>
     <div class="panel-body">
-        多出口策略允许不同流量通过不同节点访问。例如视频流量通过高速节点，普通网页使用备用节点，实现资源优化与智能分流，提高网络使用体验。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Hysteria2 多路复用如何降低延迟？</h5></div>
-    <div class="panel-body">
-        多路复用允许多个短连接共享同一通道，减少握手和加密开销，降低延迟。适用于高频短连接场景，如游戏和即时通讯，提升吞吐量和网络稳定性，保证流量快速传输。<hr />    </div>
+        XTLS 模式减少冗余加密开销，提高传输效率，并在多连接高负载环境下表现更佳。同时仍保持 TLS 安全性，结合策略组可实现高性能和高隐蔽性的双重优势。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>SSR 的协议插件如何应对封锁？</h5></div>
@@ -359,14 +364,9 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
         协议插件可隐藏真实通信特征，将流量伪装成正常 HTTP 或 TLS 数据。结合混淆方式使用，可以有效降低被 DPI 检测或封锁的风险，提高节点稳定性和长期可用性。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Surfboard 如何结合策略组实现智能分流？</h5></div>
+    <div class="panel-heading"><h5>Netch 使用 TAP 驱动时 Windows 弹出网络变更提示，该如何处理？</h5></div>
     <div class="panel-body">
-        Surfboard 可根据策略组和规则文件自动选择最优节点处理流量。不同应用或网站可分配不同节点，保证低延迟和高速访问，同时减少手动切换节点的操作。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>VLESS + XTLS 模式相比普通 VLESS 有哪些优势？</h5></div>
-    <div class="panel-body">
-        XTLS 模式减少冗余加密开销，提高传输效率，并在多连接高负载环境下表现更佳。同时仍保持 TLS 安全性，结合策略组可实现高性能和高隐蔽性的双重优势。    </div>
+        这是正常现象，TAP 虚拟网卡会改变系统网络状态。建议在首次启用时允许驱动安装并授予网络权限，若频繁弹窗可在网络设置中调整网络识别类型或将 TAP 设为非计量连接。    </div>
 </div>
 <div class="panel panel-default mt-5">
     <div class="panel-heading">
@@ -414,16 +414,16 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
     </div>
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
-                        <li class="py-2"><a href="/free-nodes/mianfei-vpn-2026-11-11.htm" title="VPN For iPhone | 11月11日19.1M/S|免费VPN/Clash节点/Singbox节点/SSR节点/Trojan节点/V2ray节点/Shadowrocket节点免费节点链接地址">VPN For iPhone | 11月11日19.1M/S|免费VPN/Clash节点/Singbox节点/SSR节点/Trojan节点/V2ray节点/Shadowrocket节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/top-vpn-2026-10-17.htm" title="VPN For iPhone | 10月17日23M/S|免费VPN/SSR节点/V2ray节点/Shadowrocket节点/Trojan节点/Clash节点/Singbox节点免费节点链接地址">VPN For iPhone | 10月17日23M/S|免费VPN/SSR节点/V2ray节点/Shadowrocket节点/Trojan节点/Clash节点/Singbox节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/share-vpn-2026-10-29.htm" title="VPN For iPhone | 10月29日22.4M/S|免费VPN/Shadowrocket节点/Singbox节点/SSR节点/Trojan节点/Clash节点/V2ray节点免费节点链接地址">VPN For iPhone | 10月29日22.4M/S|免费VPN/Shadowrocket节点/Singbox节点/SSR节点/Trojan节点/Clash节点/V2ray节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/top-vpn-2026-11-1.htm" title="VPN For iPhone | 11月1日18.6M/S|免费VPN/Shadowrocket节点/V2ray节点/Singbox节点/Trojan节点/Clash节点/SSR节点免费节点链接地址">VPN For iPhone | 11月1日18.6M/S|免费VPN/Shadowrocket节点/V2ray节点/Singbox节点/Trojan节点/Clash节点/SSR节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/mianfei-vpn-2026-10-27.htm" title="VPN For iPhone | 10月27日19.8M/S|免费VPN/Shadowrocket节点/Trojan节点/V2ray节点/Singbox节点/Clash节点/SSR节点免费节点链接地址">VPN For iPhone | 10月27日19.8M/S|免费VPN/Shadowrocket节点/Trojan节点/V2ray节点/Singbox节点/Clash节点/SSR节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-22-vpn-free.htm" title="VPN For iPhone | 10月22日21M/S|免费VPN/SSR节点/Shadowrocket节点/Trojan节点/V2ray节点/Singbox节点/Clash节点免费节点链接地址">VPN For iPhone | 10月22日21M/S|免费VPN/SSR节点/Shadowrocket节点/Trojan节点/V2ray节点/Singbox节点/Clash节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-14-vpn-proxy.htm" title="VPN For iPhone | 10月14日21.6M/S|免费VPN/Trojan节点/SSR节点/Shadowrocket节点/V2ray节点/Clash节点/Singbox节点免费节点链接地址">VPN For iPhone | 10月14日21.6M/S|免费VPN/Trojan节点/SSR节点/Shadowrocket节点/V2ray节点/Clash节点/Singbox节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-10-vpn-free.htm" title="VPN For iPhone | 10月10日22.1M/S|免费VPN/Shadowrocket节点/Clash节点/V2ray节点/SSR节点/Singbox节点/Trojan节点免费节点链接地址">VPN For iPhone | 10月10日22.1M/S|免费VPN/Shadowrocket节点/Clash节点/V2ray节点/SSR节点/Singbox节点/Trojan节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-10-21.htm" title="VPN For iPhone | 10月21日20.4M/S|免费VPN/SSR节点/Shadowrocket节点/Singbox节点/Clash节点/Trojan节点/V2ray节点免费节点链接地址">VPN For iPhone | 10月21日20.4M/S|免费VPN/SSR节点/Shadowrocket节点/Singbox节点/Clash节点/Trojan节点/V2ray节点免费节点链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-26-vpn-free.htm" title="VPN For iPhone | 10月26日18.4M/S|免费VPN/Clash节点/SSR节点/Trojan节点/V2ray节点/Singbox节点/Shadowrocket节点免费节点链接地址">VPN For iPhone | 10月26日18.4M/S|免费VPN/Clash节点/SSR节点/Trojan节点/V2ray节点/Singbox节点/Shadowrocket节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/vpn-github-2026-11-13.htm" title="VPN For iPhone | 11月13日20.1M/S|免费VPN/Singbox节点/Shadowrocket节点/V2ray节点/Trojan节点/Clash节点/SSR节点免费节点链接地址">VPN For iPhone | 11月13日20.1M/S|免费VPN/Singbox节点/Shadowrocket节点/V2ray节点/Trojan节点/Clash节点/SSR节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/vpn-github-2026-11-21.htm" title="VPN For iPhone | 11月21日22.4M/S|免费VPN/Shadowrocket节点/V2ray节点/Trojan节点/Singbox节点/SSR节点/Clash节点免费节点链接地址">VPN For iPhone | 11月21日22.4M/S|免费VPN/Shadowrocket节点/V2ray节点/Trojan节点/Singbox节点/SSR节点/Clash节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-30-node-share.htm" title="VPN For iPhone | 11月30日18.8M/S|免费VPN/Singbox节点/Shadowrocket节点/V2ray节点/SSR节点/Trojan节点/Clash节点免费节点链接地址">VPN For iPhone | 11月30日18.8M/S|免费VPN/Singbox节点/Shadowrocket节点/V2ray节点/SSR节点/Trojan节点/Clash节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-6-free-vpn-node.htm" title="VPN For iPhone | 11月6日22.1M/S|免费VPN/Singbox节点/Trojan节点/SSR节点/Clash节点/Shadowrocket节点/V2ray节点免费节点链接地址">VPN For iPhone | 11月6日22.1M/S|免费VPN/Singbox节点/Trojan节点/SSR节点/Clash节点/Shadowrocket节点/V2ray节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/top-vpn-2026-11-15.htm" title="VPN For iPhone | 11月15日18.1M/S|免费VPN/V2ray节点/SSR节点/Clash节点/Singbox节点/Trojan节点/Shadowrocket节点免费节点链接地址">VPN For iPhone | 11月15日18.1M/S|免费VPN/V2ray节点/SSR节点/Clash节点/Singbox节点/Trojan节点/Shadowrocket节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-12-6-free-node-subscribe.htm" title="VPN For iPhone | 12月6日21.8M/S|免费VPN/Singbox节点/Shadowrocket节点/Clash节点/SSR节点/Trojan节点/V2ray节点免费节点链接地址">VPN For iPhone | 12月6日21.8M/S|免费VPN/Singbox节点/Shadowrocket节点/Clash节点/SSR节点/Trojan节点/V2ray节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-20-free-vpn-node.htm" title="VPN For iPhone | 11月20日19M/S|免费VPN/Singbox节点/Trojan节点/Shadowrocket节点/SSR节点/V2ray节点/Clash节点免费节点链接地址">VPN For iPhone | 11月20日19M/S|免费VPN/Singbox节点/Trojan节点/Shadowrocket节点/SSR节点/V2ray节点/Clash节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-16-vpn-proxy.htm" title="VPN For iPhone | 11月16日19.2M/S|免费VPN/Shadowrocket节点/Trojan节点/SSR节点/Singbox节点/V2ray节点/Clash节点免费节点链接地址">VPN For iPhone | 11月16日19.2M/S|免费VPN/Shadowrocket节点/Trojan节点/SSR节点/Singbox节点/V2ray节点/Clash节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-12-8-node-share.htm" title="VPN For iPhone | 12月8日21.8M/S|免费VPN/Trojan节点/Singbox节点/Clash节点/V2ray节点/Shadowrocket节点/SSR节点免费节点链接地址">VPN For iPhone | 12月8日21.8M/S|免费VPN/Trojan节点/Singbox节点/Clash节点/V2ray节点/Shadowrocket节点/SSR节点免费节点链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-4-vpn-node.htm" title="VPN For iPhone | 11月4日19.5M/S|免费VPN/Trojan节点/SSR节点/Shadowrocket节点/Clash节点/Singbox节点/V2ray节点免费节点链接地址">VPN For iPhone | 11月4日19.5M/S|免费VPN/Trojan节点/SSR节点/Shadowrocket节点/Clash节点/Singbox节点/V2ray节点免费节点链接地址</a><hr /></li>
                     </ul>
     </div>
 </div>
@@ -435,13 +435,10 @@ IPLC、IEPL中转，点对点专线连接。高速冲浪，科学上网不二选
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">1</span> <a href="/date/2026-12/" title="2026-12 归档">2026-12</a></h4>
+                <h4><span class="badge" style="float: right;">8</span> <a href="/date/2026-12/" title="2026-12 归档">2026-12</a></h4>
             </li>
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">28</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
-            </li>
-                        <li class="py-2">
-                <h4><span class="badge" style="float: right;">21</span> <a href="/date/2026-10/" title="2026-10 归档">2026-10</a></h4>
+                <h4><span class="badge" style="float: right;">25</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
             </li>
                     </ul>
     </div>
